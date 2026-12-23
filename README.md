@@ -44,8 +44,6 @@ The native instructions live in [SKILL.md](in-your-own-words/SKILL.md). The shor
 
 These are behavioral checks for the instructions. They do not measure automatic activation rates or certify individual apps.
 
-## Credits and license
-
-Community edition 2.0.0 builds on [Lylin624’s automatic edition](https://github.com/Lylin624/in-your-own-words), which credits the idea to `dimon94/skills` and `backnotprop/pstack`. This revision focuses on decisions that change the outcome, adds a portable chat prompt and includes a bilingual offline guide.
+## License
 
 Distributed under the [MIT License](LICENSE). Keep the copyright and permission notice when sharing copies.

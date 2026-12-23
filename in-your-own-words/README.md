@@ -38,6 +38,6 @@ Automatic selection varies by app and model. Use an explicit request when a paus
 
 The ZIP contains text only. It has no executable code, network calls, tracking or tool permissions. Your assistant still processes your input under its own settings. Keep its permission controls enabled. Test with a harmless example before rolling this out to a team.
 
-Share the original ZIP with its license. These instructions cover personal or project installation. [WorkBuddy marketplace submission](https://open.workbuddy.cn/en/docs/skill) separately requires author and localized listing details. To stop using the skill, disable it in the app, move its folder out of the skills directory, or remove the pasted text from your instructions.
+These instructions cover personal or project installation. [WorkBuddy marketplace submission](https://open.workbuddy.cn/en/docs/skill) separately requires author and localized listing details. To stop using the skill, disable it in the app, move its folder out of the skills directory, or remove the pasted text from your instructions.
 
-This independent revision is based on [Lylin624’s automatic edition](https://github.com/Lylin624/in-your-own-words). Its README credits the idea to `dimon94/skills` and `backnotprop/pstack`. This edition preserves the supplied MIT notice and replaces the fixed-length trigger with a check for choices that materially change the outcome.
+Keep the [MIT license](LICENSE) and its copyright and permission notice with any copies you share.
