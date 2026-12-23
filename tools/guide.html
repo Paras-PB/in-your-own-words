@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>In Your Own Words · Quick start</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#133e34;--muted:#485f58;--accent:#b84025;--paper:#fbfaf5;--line:#d2dcd4;--green:#dff2d9}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif}
+html[lang=en] [lang=zh-CN],html[lang=zh-CN] [lang=en]{display:none}
+.wrap{width:min(1100px,90%);margin:auto}
+header,footer,.row,.brand,.action,button,.lang{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between;gap:16px}
+header{padding:23px 0;border-bottom:1px solid var(--line)}
+.brand{gap:11px;font-weight:700;font-size:20px;letter-spacing:-.7px}
+svg{flex-shrink:0;display:block}
+button,.action{font:inherit;cursor:pointer;gap:10px;font-weight:600;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:white;padding:12px 19px;border-radius:9px;justify-content:center;line-height:1.35}
+button:hover,.action:hover{background:#28614f}
+.action{color:var(--ink);background:white}
+.action:hover{background:var(--green)}
+.lang{gap:2px;padding:3px;border:1px solid var(--line);border-radius:24px}
+.lang button{border:0;background:transparent;font-size:13px;min-width:49px;padding:6px 12px;color:var(--ink);border-radius:20px}
+.lang button[aria-pressed=true]{color:white;background:var(--ink)}
+.lang button:hover{box-shadow:0 0 0 1px var(--ink)}
+:focus-visible{outline:3px solid #bb5237;outline-offset:4px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:6%;padding:58px 0}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,"Times New Roman","Songti SC",serif;font-weight:500;line-height:1.06}
+h1{font-size:clamp(42px,4.9vw,68px);letter-spacing:-.046em;margin:14px 0 20px}
+em{color:var(--accent)}
+html[lang=zh-CN] h1{font-size:clamp(37px,4.4vw,56px);letter-spacing:-.02em;line-height:1.22}
+html[lang=zh-CN] em{font-style:normal}
+.intro{font-size:18px;max-width:46ch;color:var(--muted)}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.example{background:#e9efe5;border-radius:21px;padding:30px;display:grid;gap:16px}
+.speech{padding:15px 19px;max-width:92%;border-radius:15px}
+.speech:first-child{background:var(--ink);color:white;justify-self:end;border-bottom-right-radius:3px}
+.speech:last-child{background:white;border-bottom-left-radius:3px;justify-self:start}
+.speech b{display:block;font-size:12px;letter-spacing:.06em;margin-bottom:4px}
+.speech:first-child b{color:#c7edca}
+.speech:last-child b{color:var(--accent)}
+h2{font-size:34px;letter-spacing:-.03em}
+.row{border-top:1px solid var(--line);padding:32px 0 21px;flex-wrap:wrap}
+.small,footer,summary{color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{border:1px solid var(--line);padding:24px 26px;border-radius:16px;background:white;min-width:0}
+.card:first-child{background:#edf5ea;border-color:#d4e6cf}
+.card h3{font-size:21px;line-height:1.2;letter-spacing:-.4px;margin-bottom:8px}
+.card p{color:var(--muted)}
+.top{display:flex;flex-direction:column;align-items:flex-start;gap:17px}
+.card .top>div{min-height:89px}
+summary{cursor:pointer;font-weight:600;overflow-wrap:anywhere}
+details{border-top:1px solid var(--line);margin-top:20px;padding-top:14px}
+details p,details dl{margin:14px 0 0;font-size:15px}
+pre{font:14px/1.5 "Segoe UI",system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);padding:14px;border:1px solid var(--line);border-radius:8px}
+code{font-family:Consolas,monospace;font-size:.95em;overflow-wrap:anywhere}
+dd{margin:0 0 9px}
+dt{font-weight:600}
+.note{margin:22px 0 38px;max-width:90ch}
+.note strong{color:var(--ink)}
+footer{padding:22px 0 38px;border-top:1px solid var(--line);flex-wrap:wrap}
+footer details{margin:0;padding:0;border:0}
+footer details[open]{width:100%}
+#status:empty{display:none}
+.top #status{font-size:14px;color:var(--ink);margin-top:-10px}
+noscript p{margin-top:16px;color:var(--accent)}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;gap:26px;padding:36px 0}
+  .intro{max-width:60ch}.example{padding:21px}
+  .cards{grid-template-columns:1fr}.card .top>div{min-height:0}
+  .row{gap:8px;padding-top:26px}.brand{font-size:17px;gap:7px}
+}
+@media(max-width:480px){
+  .card{padding:21px}.speech{max-width:96%;font-size:15px}.brand svg{width:28px}
+  header{padding:15px 0;gap:6px}.lang button{padding:6px 8px;min-width:36px}
+  h2{font-size:29px}h1{font-size:39px}.intro{font-size:16px}.top button,.action{width:100%}
+}
+@media print{body{background:white}.lang,button,.action{display:none}.cards{grid-template-columns:1fr}.hero{padding:20px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none">
+      <path d="M2 10a8 8 0 0 1 8-8h16a8 8 0 0 1 8 8v11a8 8 0 0 1-8 8H15l-9 6v-7a8 8 0 0 1-4-7Z" fill="#133e34"/>
+      <path d="m10 15 5.5 5.5L26 10" stroke="#c0edaf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    In Your Own Words
+  </div>
+  <div class="lang" role="group" aria-label="Language / 语言">
+    <button type="button" data-locale="en" aria-pressed="true" aria-label="English">EN</button>
+    <button type="button" data-locale="zh-CN" aria-pressed="false" aria-label="简体中文">中文</button>
+  </div>
+</header>
+<main>
+  <noscript><p>Open “Read the prompt” to copy the text manually. The ZIP download also works without JavaScript.</p></noscript>
+  <section class="hero">
+    <div>
+      <p class="kicker"><span lang="en">An AI assistant skill</span><span lang="zh-CN">AI 助手技能</span></p>
+      <h1 lang="en">A quick check<br><em>before you start.</em></h1>
+      <h1 lang="zh-CN">先说清楚，<br><em>再动手。</em></h1>
+      <p class="intro" lang="en">Your assistant gets straight to work on clear requests. When a detail could change the result, it checks what you mean and waits for your answer.</p>
+      <p class="intro" lang="zh-CN">需求清楚时，助手直接开始。遇到会改变结果的细节，它会用你的语言确认自己的理解，等你答复后再继续。</p>
+    </div>
+    <div class="example">
+      <div class="speech">
+        <div lang="en"><b>You</b>Get the update ready for everyone. Leave the budget out.</div>
+        <div lang="zh-CN"><b>你</b>把这份进展整理一下，给大家看，别提预算。</div>
+      </div>
+      <div class="speech">
+        <div lang="en"><b>Assistant</b>I’ll leave out the budget. Is this for all staff or for the public? A public version would also need to leave out internal project details.</div>
+        <div lang="zh-CN"><b>助手</b>我会去掉预算。你说的「大家」是全体员工，还是外部公众？如果对外公开，还需要去掉内部项目细节。</div>
+      </div>
+    </div>
+  </section>
+  <div class="row">
+    <h2><span lang="en">Choose how to use it</span><span lang="zh-CN">选择使用方式</span></h2>
+    <p class="small"><span lang="en">You only need one option.</span><span lang="zh-CN">两种方式选一种即可。</span></p>
+  </div>
+  <div class="cards">
+    <section class="card">
+      <div class="top">
+        <div lang="en">
+          <h3>Use it in a chat</h3>
+          <p>Paste the prompt into a new chat, then add your request. Or save it in your assistant’s custom instructions.</p>
+        </div>
+        <div lang="zh-CN">
+          <h3>直接在对话中使用</h3>
+          <p>把英文提示词粘贴到新对话里，再提出需求。也可以存入自定义指令。助手会跟随你的语言回复。</p>
+        </div>
+        <button id="copy" type="button">
+          <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M4 13H3a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h8a1 1 0 0 1 1 1v1"/></svg>
+          <span lang="en">Copy the prompt</span><span lang="zh-CN">复制提示词</span>
+        </button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </div>
+      <details id="preview">
+        <summary><span lang="en">Read the prompt</span><span lang="zh-CN">查看提示词</span></summary>
+        <pre id="prompt" tabindex="0">{{PROMPT}}</pre>
+      </details>
+    </section>
+    <section class="card">
+      <div class="top">
+        <div lang="en">
+          <h3>Install the agent skill</h3>
+          <p>Upload the ZIP in a supported app, or extract the folder for a coding agent. Includes English and Chinese guides.</p>
+        </div>
+        <div lang="zh-CN">
+          <h3>安装技能</h3>
+          <p>在支持的应用中上传 ZIP，也可解压后复制到编程助手的技能目录。内含中英文指南。</p>
+        </div>
+        <a class="action" id="download" href="data:application/zip;base64,{{ZIP}}" download="in-your-own-words.zip">
+          <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
+          <span lang="en">Download ZIP</span><span lang="zh-CN">下载 ZIP</span> · {{KB}} KB
+        </a>
+      </div>
+      <details>
+        <summary><span lang="en">Find your app and install location</span><span lang="zh-CN">查看安装位置</span></summary>
+        <p lang="en">For personal use in Claude or WorkBuddy, use the skill or plugin upload option if available. Keep the ZIP intact. WorkBuddy marketplace listings require additional publisher details.</p>
+        <p lang="zh-CN">个人使用时，如果 Claude 或 WorkBuddy 提供技能或插件上传入口，直接上传原始 ZIP，无须解压。在 WorkBuddy 技能市场上架另需提供发布者等信息。</p>
+        <p lang="en">For a coding agent, place the extracted <code>in-your-own-words</code> folder in one project directory below. Back up any existing copy first, then reload skills.</p>
+        <p lang="zh-CN">使用编程助手时，先备份已有的同名技能，再将解压出的 <code>in-your-own-words</code> 文件夹复制到对应的项目目录并刷新技能列表。</p>
+        <dl>
+          <dt>Codex · Gemini CLI · GitHub Copilot · OpenCode</dt><dd><code>.agents/skills/</code></dd>
+          <dt>Claude Code</dt><dd><code>.claude/skills/</code></dd>
+          <dt>Cursor</dt><dd><code>.cursor/skills/</code></dd>
+          <dt>Cline</dt><dd><code>.cline/skills/</code></dd>
+        </dl>
+        <p lang="en">Automatic selection varies. When a pause matters, ask the assistant to check its understanding and wait.</p>
+        <p lang="zh-CN">不同平台的自动触发效果会有差异。如需暂停确认，请明确要求助手先复述并等待。</p>
+      </details>
+    </section>
+  </div>
+  <div class="note small">
+    <p lang="en"><strong>Try it</strong> &nbsp; “Before you start, tell me what you think I need and wait. Turn my meeting notes into a short handover for a new teammate.”</p>
+    <p lang="zh-CN"><strong>试一试</strong>　「先说说你对任务的理解，等我确认。把我的会议笔记整理成一份给新同事的简短交接说明。」</p>
+  </div>
+</main>
+<footer>
+  <span lang="en">Community edition 2.0.0 · Offline guide · Keep app approvals enabled</span>
+  <span lang="zh-CN">社区修订版 2.0.0 · 本指南可离线使用 · 请保留应用的审批设置</span>
+  <details>
+    <summary><span lang="en">License &amp; ZIP checksum</span><span lang="zh-CN">许可证与 ZIP 校验值</span></summary>
+    <p>SHA-256 &nbsp; <code>{{HASH}}</code></p>
+    <pre>{{NOTICE}}</pre>
+  </details>
+</footer>
+</div>
+<script>
+const statusLine = document.getElementById('status');
+const languages = document.querySelectorAll('[data-locale]');
+for (const button of languages) {
+  button.addEventListener('click', () => {
+    document.documentElement.lang = button.dataset.locale;
+    for (const other of languages) other.setAttribute('aria-pressed',String(button === other));
+    statusLine.textContent = '';
+  });
+}
+document.getElementById('copy').addEventListener('click', async () => {
+  const prompt = document.getElementById('prompt');
+  const zh = document.documentElement.lang === 'zh-CN';
+  try {
+    await navigator.clipboard.writeText(prompt.textContent);
+    statusLine.textContent = zh ? '已复制。请粘贴到对话中。' : 'Copied. Paste it into your chat.';
+  } catch {
+    document.getElementById('preview').open = true;
+    prompt.focus();
+    const range = document.createRange();
+    range.selectNodeContents(prompt);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    statusLine.textContent = zh ? '请用设备的复制功能复制选中文字。' : 'Use your device’s Copy command on the selected text.';
+  }
+});
+</script>
+</body>
+</html>
