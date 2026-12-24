@@ -10,6 +10,20 @@ An AI assistant skill for catching misunderstandings early. Clear requests go st
 
 Reply “All staff” and the assistant can draft the update. Approving a draft does not authorize sending it.
 
+## See it in ten seconds
+
+**Clear request — no pause**
+
+> **You** — Translate this line into Hindi.
+>
+> The assistant translates it directly.
+
+**Unclear request — one question**
+
+> **You** — Send this update to everyone.
+>
+> **Assistant** — Is everyone all staff, or the public too? A public version should leave out internal details.
+
 ## Get started
 
 | Where you work | How to use it |
