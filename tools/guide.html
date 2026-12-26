@@ -43,7 +43,7 @@ html[lang=zh-CN] em{font-style:normal}
 .speech:last-child b{color:var(--accent)}
 h2{font-size:34px;letter-spacing:-.03em}
 .row{border-top:1px solid var(--line);padding:32px 0 21px;flex-wrap:wrap}
-.small,footer,summary{color:var(--muted);font-size:14px}
+footer,summary{color:var(--muted);font-size:14px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .card{border:1px solid var(--line);padding:24px 26px;border-radius:16px;background:white;min-width:0}
 .card:first-child{background:#edf5ea;border-color:#d4e6cf}
@@ -58,9 +58,7 @@ pre{font:14px/1.5 "Segoe UI",system-ui,sans-serif;white-space:pre-wrap;overflow-
 code{font-family:Consolas,monospace;font-size:.95em;overflow-wrap:anywhere}
 dd{margin:0 0 9px}
 dt{font-weight:600}
-.note{margin:22px 0 38px;max-width:90ch}
-.note strong{color:var(--ink)}
-footer{padding:22px 0 38px;border-top:1px solid var(--line);flex-wrap:wrap}
+footer{margin-top:32px;padding:22px 0 38px;border-top:1px solid var(--line);flex-wrap:wrap}
 footer details{margin:0;padding:0;border:0}
 footer details[open]{width:100%}
 #status:empty{display:none}
@@ -111,14 +109,13 @@ noscript p{margin-top:16px;color:var(--accent)}
         <div lang="zh-CN"><b>你</b>把这份进展整理一下，给大家看，别提预算。</div>
       </div>
       <div class="speech">
-        <div lang="en"><b>Assistant</b>I’ll leave out the budget. Is this for all staff or for the public? A public version would also need to leave out internal project details.</div>
-        <div lang="zh-CN"><b>助手</b>我会去掉预算。你说的「大家」是全体员工，还是外部公众？如果对外公开，还需要去掉内部项目细节。</div>
+        <div lang="en"><b>Assistant</b>I’ll leave out the budget. Is this for all staff or for the public?</div>
+        <div lang="zh-CN"><b>助手</b>我会去掉预算。你说的「大家」是全体员工，还是外部公众？</div>
       </div>
     </div>
   </section>
   <div class="row">
     <h2><span lang="en">Choose how to use it</span><span lang="zh-CN">选择使用方式</span></h2>
-    <p class="small"><span lang="en">You only need one option.</span><span lang="zh-CN">两种方式选一种即可。</span></p>
   </div>
   <div class="cards">
     <section class="card">
@@ -146,11 +143,11 @@ noscript p{margin-top:16px;color:var(--accent)}
       <div class="top">
         <div lang="en">
           <h3>Install the agent skill</h3>
-          <p>Upload the ZIP in a supported app, or extract the folder for a coding agent. Includes English and Chinese guides.</p>
+          <p>Import the ZIP directly in a supported app. For a coding agent, extract the skill folder first.</p>
         </div>
         <div lang="zh-CN">
           <h3>安装技能</h3>
-          <p>在支持的应用中上传 ZIP，也可解压后复制到编程助手的技能目录。内含中英文指南。</p>
+          <p>在支持技能导入的应用中直接上传 ZIP。使用编程助手时，请先解压。</p>
         </div>
         <a class="action" id="download" href="data:application/zip;base64,{{ZIP}}" download="in-your-own-words.zip">
           <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
@@ -158,9 +155,7 @@ noscript p{margin-top:16px;color:var(--accent)}
         </a>
       </div>
       <details>
-        <summary><span lang="en">Find your app and install location</span><span lang="zh-CN">查看安装位置</span></summary>
-        <p lang="en">For personal use in Claude or WorkBuddy, use the skill or plugin upload option if available. Keep the ZIP intact. WorkBuddy marketplace listings require additional publisher details.</p>
-        <p lang="zh-CN">个人使用时，如果 Claude 或 WorkBuddy 提供技能或插件上传入口，直接上传原始 ZIP，无须解压。在 WorkBuddy 技能市场上架另需提供发布者等信息。</p>
+        <summary><span lang="en">Where to put the skill folder</span><span lang="zh-CN">查看技能目录</span></summary>
         <p lang="en">For a coding agent, place the extracted <code>in-your-own-words</code> folder in one project directory below. Back up any existing copy first, then reload skills.</p>
         <p lang="zh-CN">使用编程助手时，先备份已有的同名技能，再将解压出的 <code>in-your-own-words</code> 文件夹复制到对应的项目目录并刷新技能列表。</p>
         <dl>
@@ -169,19 +164,13 @@ noscript p{margin-top:16px;color:var(--accent)}
           <dt>Cursor</dt><dd><code>.cursor/skills/</code></dd>
           <dt>Cline</dt><dd><code>.cline/skills/</code></dd>
         </dl>
-        <p lang="en">Automatic selection varies. When a pause matters, ask the assistant to check its understanding and wait.</p>
-        <p lang="zh-CN">不同平台的自动触发效果会有差异。如需暂停确认，请明确要求助手先复述并等待。</p>
       </details>
     </section>
   </div>
-  <div class="note small">
-    <p lang="en"><strong>Try it</strong> &nbsp; “Before you start, tell me what you think I need and wait. Turn my meeting notes into a short handover for a new teammate.”</p>
-    <p lang="zh-CN"><strong>试一试</strong>　「先说说你对任务的理解，等我确认。把我的会议笔记整理成一份给新同事的简短交接说明。」</p>
-  </div>
 </main>
 <footer>
-  <span lang="en">Community edition 2.0.0 · Offline guide · Keep app approvals enabled</span>
-  <span lang="zh-CN">社区修订版 2.0.0 · 本指南可离线使用 · 请保留应用的审批设置</span>
+  <span lang="en">Want the assistant to pause? Ask it to restate your request and wait.</span>
+  <span lang="zh-CN">如需先确认，请明确要求助手复述需求并等你答复。</span>
   <details>
     <summary><span lang="en">License &amp; ZIP checksum</span><span lang="zh-CN">许可证与 ZIP 校验值</span></summary>
     <p>SHA-256 &nbsp; <code>{{HASH}}</code></p>

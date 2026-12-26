@@ -2,9 +2,7 @@
 
 ## 2.1.0 — Unreleased
 
-- Added trigger phrases to the skill description: "in your own words", "restate my request" and "check my meaning".
-- Added a check before installing software or running unknown code.
-- Added examples where the assistant should not pause.
-- Added behavior tests in `tests/behavior.md`.
-- Kept the short chat prompt and the Chinese README in sync with the skill.
-- Added a ten-second demo to the README.
+- Recognize more requests for a recap and handle clear, low-risk tasks directly.
+- Check permission before installing software or running unfamiliar code.
+- Combine English and Chinese setup instructions in [one guide](in-your-own-words/README.md).
+- Keep [behavior tests](tests/behavior.md) separate from the quick start.

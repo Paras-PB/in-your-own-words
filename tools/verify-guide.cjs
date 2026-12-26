@@ -1,6 +1,7 @@
 // Offline release checks. Requires Playwright and its headless Chromium.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -11,7 +12,8 @@ const { pathToFileURL } = require('node:url');
   const url = pathToFileURL(path.join(root, 'docs/index.html')).href;
   const prompt = fs.readFileSync(path.join(root, 'in-your-own-words/prompt.txt'), 'utf8')
     .replaceAll('\r\n', '\n').trim();
-  const zip = fs.readFileSync(path.join(root, 'in-your-own-words.zip'));
+  const zipPath = path.join(root, 'in-your-own-words.zip');
+  const builtZip = fs.existsSync(zipPath) ? fs.readFileSync(zipPath) : null;
   const browser = await chromium.launch({
     headless: true, executablePath: process.env.CHROMIUM_PATH || undefined,
     downloadsPath: preview || undefined,
@@ -65,7 +67,10 @@ const { pathToFileURL } = require('node:url');
           page.locator('#download').click()
         ]);
         assert.equal(download.suggestedFilename(), 'in-your-own-words.zip');
-        assert.deepEqual(fs.readFileSync(await download.path()), zip);
+        const downloaded = fs.readFileSync(await download.path());
+        const checksum = await page.locator('footer code').textContent();
+        assert.equal(createHash('sha256').update(downloaded).digest('hex'), checksum);
+        if (builtZip) assert.deepEqual(downloaded, builtZip);
       }
       assert.deepEqual(errors, []);
       console.log(width + ' px, English and Chinese, copy and fallback, downloaded ZIP verified');

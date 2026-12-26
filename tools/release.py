@@ -12,8 +12,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "in-your-own-words"
 SOURCE = ROOT / NAME
-FILES = ("SKILL.md", "LICENSE", "agents/openai.yaml", "README.md",
-         "README.zh-CN.md", "prompt.txt")
+FILES = ("SKILL.md", "LICENSE", "agents/openai.yaml", "README.md", "prompt.txt")
 
 
 def read_release():

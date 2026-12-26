@@ -1,5 +1,6 @@
 .audit-tools/
 /AUDIT.md
+/in-your-own-words.zip
 __pycache__/
 *.pyc
 node_modules/
